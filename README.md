@@ -32,6 +32,8 @@ the ICON system never overwrite it.
 
 ## How content gets from Foundry into here
 
+A new release is published automatically whenever the version number in `module.json` goes up.
+
 Content you build in Foundry lives in your Forge world until it is copied back here. The repo keeps
 each entry as a readable JSON file in `src/packs/`, and the release builds the compendiums from them.
 Claude handles the copying: export the entries from Foundry (right-click → Export Data) or send the
