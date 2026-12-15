@@ -6,7 +6,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: [module.json]
+    paths: [module.json, .github/workflows/release.yml]
   workflow_dispatch:
 
 permissions:
