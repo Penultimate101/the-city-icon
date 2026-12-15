@@ -1,0 +1,46 @@
+# Publishes an installable release whenever a version tag is pushed:
+#   git tag v0.1.0 && git push origin v0.1.0
+# Forge and Foundry then find the update through the manifest URL in module.json.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the tag matches module.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          VERSION=$(node -p "require('./module.json').version")
+          if [ "$TAG" != "$VERSION" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $VERSION in module.json"
+            exit 1
+          fi
+
+      - name: Build the compendiums
+        run: |
+          npm ci
+          npm run build
+
+      - name: Zip the module
+        run: |
+          zip -r the-city-icon.zip module.json scripts packs README.md -x "packs/**/LOCK"
+          unzip -l the-city-icon.zip
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            the-city-icon.zip

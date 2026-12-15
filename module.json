@@ -1,0 +1,37 @@
+{
+  "id": "the-city-icon",
+  "title": "The City: ICON content",
+  "description": "Heinrich's own foes, factions, bonds, relics and macros for running The City on the ICON 1.5 system.",
+  "version": "0.1.0",
+  "authors": [{ "name": "Heinrich" }],
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "relationships": {
+    "systems": [
+      {
+        "id": "icon-system",
+        "type": "system",
+        "manifest": "https://github.com/Edward-von/Icon-1.5-system/releases/latest/download/system.json",
+        "compatibility": { "minimum": "1.16.15" }
+      }
+    ]
+  },
+  "esmodules": ["scripts/module.mjs"],
+  "packFolders": [
+    {
+      "name": "The City",
+      "sorting": "m",
+      "packs": ["city-foes", "city-foe-abilities", "city-foe-templates", "city-bonds", "city-relics", "city-macros"]
+    }
+  ],
+  "packs": [
+    { "name": "city-foes", "label": "City: Foes", "path": "packs/city-foes", "type": "Actor", "system": "icon-system", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "city-foe-abilities", "label": "City: Foe Abilities", "path": "packs/city-foe-abilities", "type": "Item", "system": "icon-system", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "city-foe-templates", "label": "City: Factions and Foe Templates", "path": "packs/city-foe-templates", "type": "Item", "system": "icon-system", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "city-bonds", "label": "City: Bonds", "path": "packs/city-bonds", "type": "Item", "system": "icon-system" },
+    { "name": "city-relics", "label": "City: Relics and Gear", "path": "packs/city-relics", "type": "Item", "system": "icon-system" },
+    { "name": "city-macros", "label": "City: Macros", "path": "packs/city-macros", "type": "Macro" }
+  ],
+  "url": "https://github.com/Penultimate101/the-city-icon",
+  "manifest": "https://github.com/Penultimate101/the-city-icon/releases/latest/download/module.json",
+  "download": "https://github.com/Penultimate101/the-city-icon/releases/latest/download/the-city-icon.zip"
+}

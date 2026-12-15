@@ -1,0 +1,11 @@
+{
+  "name": "the-city-icon",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build-packs.mjs",
+    "unpack": "node tools/unpack-packs.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^1.1.0"
+  }
+}
