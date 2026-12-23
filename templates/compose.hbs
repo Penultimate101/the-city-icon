@@ -1,0 +1,33 @@
+<section class="city-dm-screen__part">
+  <div class="city-dm-screen__speaker">
+    <button type="button" class="city-dm-screen__picture" data-action="choosePicture" aria-label="Choose a picture" data-tooltip="Choose a picture">
+      {{#if draft.img}}<img src="{{draft.img}}" alt="">{{else}}<i class="fa-solid fa-image"></i>{{/if}}
+    </button>
+    <div class="city-dm-screen__names">
+      <select name="speaker" aria-label="Choose who speaks"></select>
+      <div class="city-dm-screen__row">
+        <input type="text" name="name" value="{{draft.name}}" maxlength="80" placeholder="Name on Discord" aria-label="Name on Discord">
+        <button type="button" data-action="saveName" class="city-dm-screen__small">{{#if isSaved}}Update{{else}}Save{{/if}}</button>
+        {{#if isSaved}}<button type="button" data-action="forgetName" class="city-dm-screen__small">Remove</button>{{/if}}
+      </div>
+    </div>
+  </div>
+  {{#if draft.img}}
+  <p class="city-dm-screen__hint">
+    {{#if hiddenPicture}}Discord can't show this picture, so the post goes out without it. Use a PNG, JPG or WebP on the Forge.{{/if}}
+    <a data-action="clearPicture">Remove picture</a>
+  </p>
+  {{/if}}
+  <input type="text" name="title" value="{{draft.title}}" maxlength="200" placeholder="Title (optional)" aria-label="Title (optional)">
+  <textarea name="text" rows="7" placeholder="What the players read" aria-label="What the players read">{{draft.text}}</textarea>
+  <div class="city-dm-screen__row">
+    <label><input type="checkbox" name="quote" {{#if draft.quote}}checked{{/if}}> In-world (quote block)</label>
+    <label><input type="checkbox" name="echo" {{#if echo}}checked{{/if}}> Show in Foundry chat too</label>
+  </div>
+  <div class="city-dm-screen__row city-dm-screen__row--ends">
+    <span class="city-dm-screen__hint city-dm-screen__length"></span>
+    <button type="button" data-action="post" class="city-dm-screen__post" data-tooltip="Ctrl+Enter" {{#if posting}}disabled{{/if}} {{#unless connected}}disabled{{/unless}}>
+      <i class="fa-solid fa-paper-plane"></i> {{#if posting}}Posting{{else}}Post to Discord{{/if}}
+    </button>
+  </div>
+</section>

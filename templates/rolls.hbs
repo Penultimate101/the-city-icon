@@ -1,0 +1,11 @@
+<section class="city-dm-screen__part">
+  <label class="city-dm-screen__heading"><input type="checkbox" name="feedOn" {{#if feedOn}}checked{{/if}}> Send Foundry rolls to Discord</label>
+  {{#if feedOn}}
+  <div class="city-dm-screen__options">
+    {{#each feedOptions}}
+    <label><input type="checkbox" name="{{key}}" {{#if on}}checked{{/if}}> {{label}}</label>
+    {{/each}}
+  </div>
+  <p class="city-dm-screen__hint">Private and blind rolls, hidden tokens, and foes' DEF and HP are never sent.</p>
+  {{/if}}
+</section>

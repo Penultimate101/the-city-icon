@@ -1,8 +1,8 @@
 {
   "id": "the-city-icon",
   "title": "The City: ICON content",
-  "description": "Heinrich's own foes, factions, bonds, relics and macros for running The City on the ICON 1.5 system.",
-  "version": "0.1.0",
+  "description": "Heinrich's own foes, factions, bonds, relics and macros for running The City on the ICON 1.5 system, with a DM screen that posts to Discord.",
+  "version": "0.2.0",
   "authors": [{ "name": "Heinrich" }],
   "compatibility": { "minimum": "13", "verified": "14" },
   "relationships": {
@@ -16,6 +16,7 @@
     ]
   },
   "esmodules": ["scripts/module.mjs"],
+  "styles": ["styles/dm-screen.css"],
   "packFolders": [
     {
       "name": "The City",

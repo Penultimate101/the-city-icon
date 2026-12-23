@@ -1,0 +1,25 @@
+<section class="city-dm-screen__part">
+  {{#if editingLinks}}
+  <h3 class="city-dm-screen__heading">Discord links</h3>
+  {{#unless connected}}
+  <p class="city-dm-screen__hint">In Discord: Edit Channel, Integrations, Webhooks, New Webhook, Copy Webhook URL. Paste it here.</p>
+  {{/unless}}
+  {{#each links}}
+  <div class="city-dm-screen__link" data-kind="{{kind}}">
+    <strong>{{label}}</strong>
+    <span class="city-dm-screen__hint">{{hint}}</span>
+    <div class="city-dm-screen__row">
+      <input type="password" autocomplete="off" placeholder="{{#if set}}Saved. Paste to replace.{{else}}https://discord.com/api/webhooks/{{/if}}" aria-label="{{label}} link">
+      <button type="button" data-action="saveLink" class="city-dm-screen__small">Connect</button>
+      {{#if set}}<button type="button" data-action="forgetLink" class="city-dm-screen__small">Remove</button>{{/if}}
+    </div>
+    {{#if note}}<p class="city-dm-screen__hint {{#if note.bad}}city-dm-screen__hint--bad{{/if}}">{{note.text}}</p>{{/if}}
+  </div>
+  {{/each}}
+  <p class="city-dm-screen__hint">Anyone with a link can post in that channel. It stays in this browser and players can't see it.</p>
+  {{#if connected}}<button type="button" data-action="editLinks" class="city-dm-screen__small city-dm-screen__done">Done</button>{{/if}}
+  {{else}}
+  <a data-action="editLinks" class="city-dm-screen__hint">Change Discord links</a>
+  {{#each links}}{{#if note.bad}}<p class="city-dm-screen__hint city-dm-screen__hint--bad">{{label}}: {{note.text}}</p>{{/if}}{{/each}}
+  {{/if}}
+</section>

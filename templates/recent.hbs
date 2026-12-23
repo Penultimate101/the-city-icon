@@ -1,0 +1,13 @@
+<section class="city-dm-screen__part" {{#unless recent.length}}hidden{{/unless}}>
+  <h3 class="city-dm-screen__heading">Recent posts</h3>
+  <ol class="city-dm-screen__recent">
+    {{#each recent}}
+    <li class="city-dm-screen__entry city-dm-screen__entry--{{status}}">
+      <span class="city-dm-screen__preview"><strong>{{name}}</strong> {{preview}}</span>
+      <span class="city-dm-screen__status">{{statusText}}</span>
+      {{#if canTakeBack}}<button type="button" data-action="takeBack" data-key="{{key}}" class="city-dm-screen__small" data-tooltip="Delete it from Discord">Take back</button>{{/if}}
+      {{#if why}}<p class="city-dm-screen__hint city-dm-screen__hint--bad">{{why}}</p>{{/if}}
+    </li>
+    {{/each}}
+  </ol>
+</section>

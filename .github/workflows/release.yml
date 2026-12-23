@@ -39,12 +39,13 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         run: |
           npm ci
+          npm test
           npm run build
 
       - name: Zip the module
         if: steps.check.outputs.skip != 'true'
         run: |
-          zip -r the-city-icon.zip module.json scripts packs README.md -x "packs/**/LOCK"
+          zip -r the-city-icon.zip module.json scripts templates styles packs README.md -x "packs/**/LOCK"
           unzip -l the-city-icon.zip
 
       - name: Publish the release

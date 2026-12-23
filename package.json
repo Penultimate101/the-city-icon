@@ -2,6 +2,7 @@
   "name": "the-city-icon",
   "private": true,
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
     "build": "node tools/build-packs.mjs",
     "unpack": "node tools/unpack-packs.mjs"
   },
